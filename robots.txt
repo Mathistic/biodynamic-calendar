@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mathistic.github.io/biodynamic-calendar/sitemap.xml
