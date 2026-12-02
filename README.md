@@ -1,6 +1,6 @@
-# Biodynamic Calendar 2026–27
+# Biodynamic Calendar 2026–28
 
-A free biodynamic sowing and planting calendar from 5 November 2026 to 31 December 2027.
+A free biodynamic sowing and planting calendar from 5 November 2026 to 31 December 2028.
 
 - Fruit, root, flower and leaf days from the Moon's position in the sidereal constellations, as in the Maria Thun method
 - Moon phases, and ascending and descending periods for the Northern or Southern Hemisphere
