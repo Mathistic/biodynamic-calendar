@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Life of Plants · Biodynamic Calendar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#FDFCF9;--ink:#2A2825;--muted:#6F6872;--line:#E3DCCB;--sky:#209DCC}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Avenir Next",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.back{color:var(--sky);text-decoration:none;font-weight:500}
+h1{font-size:2.2rem;margin:18px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.tile{display:block;text-decoration:none;color:inherit}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#dcefd2,#d5ecf6 60%,#fbf6df)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.tile:hover img{transform:scale(1.04)}
+.play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.play:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:.78rem;padding:2px 7px;border-radius:6px}
+.cap{margin-top:8px;font-weight:600}.sub{color:var(--muted);font-size:.88rem}
+.cred{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:.88rem;color:var(--muted)}.cred h2{font-size:1rem;color:var(--ink);margin:0 0 8px}.cred ul{margin:0;padding-left:18px}.cred a{color:var(--sky)}
+.box{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}.box.on{display:flex}.box video{max-width:100%;max-height:90vh;border-radius:10px}.x{position:absolute;top:14px;right:20px;color:#fff;font-size:2rem;background:none;border:0;cursor:pointer}
+</style></head><body><main>
+<a class="back" href="index.html">← Back to the calendar</a>
+<h1>The Life of Plants</h1>
+<div class="grid">
+  <a class="tile" href="plants/what-plants-know.mp4" data-video>
+    <div class="thumb"><img src="plants/what-plants-know.jpg" alt="What Plants Know"><span class="play"></span><span class="dur">4:35</span></div>
+    <div class="cap">What Plants Know</div><div class="sub">Five experiments on how plants sense and signal</div>
+  </a>
+</div>
+<section class="cred"><h2>Credits · What Plants Know</h2><ul>
+<li>Calcium wave: University of Wisconsin–Madison. Toyota et al., <i>Science</i> 361:1112 (2018), <a href="https://doi.org/10.1126/science.aat7744">doi:10.1126/science.aat7744</a></li>
+<li>Plant sounds: Cell Press and Tel Aviv University. Khait et al., <i>Cell</i> 186:1328 (2023), <a href="https://pubmed.ncbi.nlm.nih.gov/37001499/">PubMed 37001499</a></li>
+<li>Venus flytrap: University of Würzburg. Böhm et al., <i>Current Biology</i> (2016), <a href="https://doi.org/10.1016/j.cub.2015.11.057">doi:10.1016/j.cub.2015.11.057</a></li>
+<li>Dodder: Virginia Tech. Runyon, Mescher and De Moraes, <i>Science</i> 313:1964 (2006), Penn State, <a href="https://pubmed.ncbi.nlm.nih.gov/17008532/">PubMed 17008532</a></li>
+<li>Mimosa: Gagliano et al., <i>Oecologia</i> 175:63 (2014), <a href="https://doi.org/10.1007/s00442-013-2873-7">doi:10.1007/s00442-013-2873-7</a>. Mimosa footage: Brandizzi, CC BY 2.5</li>
+<li>Time-lapses: TimeScience (CC BY 3.0), P. Matarese (CC BY 2.0), WoodworkCity (CC BY 3.0), via Wikimedia Commons</li>
+<li>Music: “Gymnopedie No 1”, Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+<li>Narration: Katie, ElevenLabs voice library. Story: Being Human, December 2026</li>
+<li>All footage rights remain with the credited owners.</li>
+</ul></section>
+</main>
+<div class="box" id="box"><button class="x" aria-label="Close">×</button><video id="vid" controls playsinline></video></div>
+<script>const B=document.getElementById("box"),V=document.getElementById("vid");document.querySelectorAll("[data-video]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();V.src=a.getAttribute("href");B.classList.add("on");V.play()}));function shut(){V.pause();B.classList.remove("on")}B.addEventListener("click",e=>{if(e.target!==V)shut()});addEventListener("keydown",e=>{if(e.key==="Escape")shut()});</script></body></html>
