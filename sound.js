@@ -6,14 +6,14 @@ let S=document.getElementById('snd'),C,G,src,buf,t0=0,from=0,on=false,loading=nu
 const read=()=>{try{return JSON.parse(sessionStorage.getItem(KEY))||{}}catch(_){return{}}};
 const pos=()=>src?(from+C.currentTime-t0)%buf.duration:from;
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({on,t:pos()}))}catch(_){}};
-if(!S){ /* calendar page: a small button beside the bell, shown only once the sound is on */
+if(!S){ /* calendar page: a small button beside the bell */
   const bell=document.getElementById('remindbtn');if(!bell)return;
-  S=document.createElement('button');S.type='button';S.id='snd';S.className=bell.className;S.hidden=true;S.setAttribute('aria-label','Garden sounds');
+  S=document.createElement('button');S.type='button';S.id='snd';S.className=bell.className;S.setAttribute('aria-label','Garden sounds');
   S.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>';
   bell.after(S);
 }
-const show=()=>{S.setAttribute('aria-pressed',on);S.title=on?'Sound on':'Sound off';if(on)S.hidden=false;const a=S.querySelector('.on'),b=S.querySelector('.off');a.style.display=on?'inline':'none';b.style.display=on?'none':'inline'};
-const vol=()=>{if(!C)return;const g=on&&!(box&&box.open)?.8:0;G.gain.cancelScheduledValues(C.currentTime);G.gain.setTargetAtTime(g,C.currentTime,g?.5:.12)};
+const show=()=>{S.setAttribute('aria-pressed',on);S.title=on?'Sound on':'Sound off';const a=S.querySelector('.on'),b=S.querySelector('.off');a.style.display=on?'inline':'none';b.style.display=on?'none':'inline'};
+const vol=()=>{if(!C)return;const g=on&&!(box&&box.open)?1:0;G.gain.cancelScheduledValues(C.currentTime);G.gain.setTargetAtTime(g,C.currentTime,g?.5:.12)};
 function play(t){if(src)try{src.stop()}catch(_){}src=C.createBufferSource();src.buffer=buf;src.loop=true;src.connect(G);from=(t||0)%buf.duration;t0=C.currentTime;src.start(0,from)}
 function ready(t){if(!C){C=new(window.AudioContext||window.webkitAudioContext)();G=C.createGain();G.gain.value=0;G.connect(C.destination)}
   if(on)C.resume().catch(()=>{});
