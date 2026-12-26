@@ -20,7 +20,7 @@ canvas{inset:0;width:100%;height:100%}
 .bee{transition:opacity .8s}.wg{animation:wg .09s linear infinite alternate}@keyframes wg{from{scale:1 1}to{scale:1 .35}}
 .still .sway,.still .lf,.still .wg{animation-play-state:paused}
 .top{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;gap:10px;padding:14px 18px}.top a,.top button{background:rgba(18,24,15,.78);border:0;border-radius:99px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px;font-weight:500}.top a:hover,.top button:hover{background:#12180F}
-.tr{display:flex;gap:10px}#snd{gap:8px}#snd b{font-weight:500}#snd .on,#snd[aria-pressed=true] .off{display:none}#snd[aria-pressed=true] .on{display:inline}@media(max-width:560px){#snd{padding:0;width:44px;justify-content:center}#snd b{display:none}}.top a,.top button{white-space:nowrap}#mo i{font-style:normal}@media(max-width:400px){#mo i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.tr{display:flex;gap:10px}#snd{gap:8px}#snd b{font-weight:500}#snd .on{display:none}@media(max-width:560px){#snd{padding:0;width:44px;justify-content:center}#snd b{display:none}}.top a,.top button{white-space:nowrap}#mo i{font-style:normal}@media(max-width:400px){#mo i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 main{position:relative;z-index:2}
 .st{min-height:150vh;padding:0 max(5vw,20px);display:grid;align-items:center}.st.in{min-height:115vh;align-items:start;padding-top:19vh}
 .pan{width:min(440px,42vw);background:rgba(18,24,15,.84);border-radius:22px;padding:26px 28px 28px}
@@ -194,18 +194,11 @@ const B=$('box'),V=$('vid');document.querySelectorAll('[data-video]').forEach(a=
 /* YouTube film: only the cover picture comes from YouTube until it is tapped; if the cover fails, our drawing shows */
 const Y=$('yt');document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();V.hidden=true;Y.hidden=false;Y.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';B.showModal()}));B.addEventListener('close',()=>{Y.removeAttribute('src');Y.hidden=true;V.hidden=false});
 B.addEventListener('close',()=>V.pause());
-/* birdsong: off until tapped; loaded only then; quiet while a film is open or the tab is hidden */
-{const S=$('snd');let C,G,on=false;
-const vol=()=>{if(!C)return;const g=on&&!B.open&&!document.hidden?.8:0;if(g&&C.state!=='running')C.resume();G.gain.cancelScheduledValues(C.currentTime);G.gain.setTargetAtTime(g,C.currentTime,g?.6:.12)};
-const show=()=>S.setAttribute('aria-pressed',on);
-S.onclick=async()=>{on=!on;show();if(!C){C=new(window.AudioContext||window.webkitAudioContext)();G=C.createGain();G.gain.value=0;G.connect(C.destination);C.resume();
- try{const d=await(await fetch('plants/garden-sounds.mp3')).arrayBuffer();const b=await new Promise((y,n)=>C.decodeAudioData(d,y,n));const s=C.createBufferSource();s.buffer=b;s.loop=true;s.connect(G);s.start()}catch(_){on=false;C.close();C=null;show();return}}
- vol()};
-new MutationObserver(vol).observe(B,{attributes:true,attributeFilter:['open']});document.addEventListener('visibilitychange',vol);}
 $('x').onclick=()=>B.close();B.addEventListener('click',e=>{if(e.target==B)B.close()});
 }
 </script><script>{const st=[['real','1 Realistic'],['water','2 Watercolour'],['ink','3 Botanical ink'],['cut','4 Paper cut-out'],['pencil','5 Pencil'],['flat','6 Flat'],['night','7 Night glow'],['chalk','8 Blackboard chalk'],['plate','9 Botanical plate']];
 const q=new URLSearchParams(location.search);if(q.has('styles')){const b=document.createElement('div');b.className='stylepick';
 const set=k=>{document.body.className=document.body.className.replace(/\bs-\w+/g,'').trim();if(k!=='real')document.body.classList.add('s-'+k);for(const x of b.children)x.setAttribute('aria-pressed',x.dataset.k===k);};
 for(const [k,n] of st){const x=document.createElement('button');x.type='button';x.dataset.k=k;x.textContent=n;x.onclick=()=>set(k);b.append(x);}document.body.append(b);set(q.get('styles')||'plate');}}</script>
+<script src="sound.js"></script>
 </body></html>
